@@ -30,7 +30,8 @@ function select(n){
   $('.cover').dataset.open=$('.pitch .cta').dataset.open=g.id;
   $('#logo').innerHTML=g.lines.map(line=>'<span>'+[...line].map(c=>'<b>'+c+'</b>').join('')+'</span>').join('');
   $('#logo').setAttribute('aria-label',g.title);
-  $('#tag').textContent=g.tag;
+  const [first, second] = g.tag.split('、');
+  $('#tag').innerHTML = '<span>'+first+'、</span><span>'+second+'</span>';
   [...$('#tabs').children].forEach((b,i)=>b.setAttribute('aria-current',i===current));
 }
 [...$('#tabs').children].forEach((b,i)=>b.onclick=()=>select(i));
