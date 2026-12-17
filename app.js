@@ -17,8 +17,19 @@ const news = [
 ];
 const image = (g,cls='')=>'<img class="'+cls+'" src="assets/'+g.id+'.webp" alt="'+g.alt+'">';
 $('#tabs').innerHTML=games.map(g=>'<button aria-label="'+g.title+'">'+image(g)+'<span>'+g.title+'</span></button>').join('');
-$('#stories').innerHTML=games.map((g,i)=>'<button class="story" data-open="'+g.id+'"><span class="thumb">'+image(g)+(i?'':'<span class="new">NEW</span>')+'</span><strong>'+g.topic+'</strong><span class="date"><time>'+g.date+'</time><i>›</i></span></button>').join('');
-$('#newsList').innerHTML=news.map(([date,type,text,id])=>'<button class="row" data-open="'+id+'"><time>'+date+'</time><small>'+type+'</small><span>'+text+'</span>'+arrow+'</button>').join('');
+const townArticle = 'town.html';
+function entry(id, cls, content) {
+  if (id === 'town') {
+    return `<a class="${cls}" href="${townArticle}" target="_blank" rel="noopener" title="新しいタブで記事を開く">${content}</a>`;
+  }
+  return `<button class="${cls}" data-open="${id}">${content}</button>`;
+}
+$('#stories').innerHTML=games.map((g,i)=>entry(g.id,'story',
+  '<span class="thumb">'+image(g)+(i?'':'<span class="new">NEW</span>')+'</span><strong>'+g.topic+'</strong><span class="date"><time>'+g.date+'</time><i>›</i></span>'
+)).join('');
+$('#newsList').innerHTML=news.map(([date,type,text,id])=>entry(id,'row',
+  '<time>'+date+'</time><small>'+type+'</small><span>'+text+'</span>'+arrow
+)).join('');
 let current=0;
 function select(n){
   current=(n+games.length)%games.length;
@@ -42,7 +53,7 @@ let touchX;
 $('.cover').ontouchstart=e=>touchX=e.touches[0].clientX;
 $('.cover').ontouchend=e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>50) select(current-Math.sign(dx))};
 const dialog=$('#sheet'), body=$('#body');
-const link=(id,title,art='')=>'<button data-open="'+id+'">'+art+title+arrow+'</button>';
+const link=(id,title,art='')=>entry(id,'',art+title+arrow);
 const list=(s)=>'<div class="links">'+s+'</div>';
 const heading=t=>'<h2 id="panelTitle">'+t+'</h2>';
 const gameList=games.map(g=>link(g.id,g.title,image(g))).join('');
@@ -55,6 +66,7 @@ const textPages={
 $('#dismiss').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog || e.target.closest('a'))dialog.close()};
 function openPage(id){
+  if(id==='town'){location.assign(townArticle);return}
   const g=games.find(x=>x.id===id);
   const pic=id==='interview'?games[0]:id==='field'?games[2]:g;
   const content=textPages[id] || heading(g?.title || extra[id])+

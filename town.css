@@ -1,0 +1,52 @@
+html{scroll-behavior:auto}
+a{transition:none}
+header{border-bottom:1px solid var(--line)}
+.section-link{margin-left:clamp(18px,3vw,48px);font-size:clamp(15px,1.35vw,21px)}
+.home-link{margin-left:auto;margin-right:4%;font-size:13px}
+.section-link:hover,.home-link:hover{color:var(--red)}
+.home-link::before,.return-link::before{
+  content:"";display:inline-block;width:.44em;height:.44em;
+  transform:rotate(45deg);border:solid currentColor;border-width:0 0 2px 2px;
+  margin:0 .55em .08em 0
+}
+article{width:min(92%,960px);margin:clamp(34px,4.2vw,70px) auto 72px}
+.article-inner{width:91%;max-width:860px;margin:auto}
+.dateline{display:flex;align-items:center;gap:18px}
+.dateline time{font-size:15px;letter-spacing:.035em}
+.dateline span{color:#cf1522;border:1px solid;font-size:12px;line-height:2;padding:0 1em}
+article h1{
+  font:800 clamp(26px,3.35vw,40px)/1.52 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  filter:none;letter-spacing:.015em;line-break:strict;text-wrap:pretty;
+  margin:18px 0 clamp(22px,2.5vw,38px);color:#282627;text-indent:-.5em
+}
+.key-visual{width:100%;height:auto;border-radius:12px}
+.prose{margin-top:clamp(28px,3vw,46px);font-size:clamp(16px,1.3vw,18px);font-weight:500;letter-spacing:.025em;line-height:2.1}
+.prose p+p{margin-top:1.15em}
+.prose h2{display:block;margin:1.7em 0 .85em;font-size:clamp(20px,2vw,27px);line-height:1.6;text-wrap:balance}
+.prose h2::after{width:3em}
+.movie{
+  margin:clamp(36px,4vw,64px) auto 40px;position:relative;
+  min-height:200px;aspect-ratio:3.45;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(#d7ad583a 1px,transparent 1.25px) 0 0/7px 7px,#fff8df;
+  border-radius:12px;color:#6b4129
+}
+.movie svg{height:44px;width:52px;margin:0 auto 12px;color:#dc332b}
+.movie strong{font:400 clamp(17px,2.2vw,28px)/1.6 Pop,sans-serif}
+.movie p{font-size:14px;margin-top:8px}
+.movie img{position:absolute;width:14%;bottom:12%;left:6%}
+.movie img:last-child{left:auto;right:6%}
+.return-link{display:block;width:fit-content;margin:auto;color:#cd1420;padding:10px 20px}
+.return-link:hover{text-decoration:underline}
+@media(max-width:650px){
+  article{margin-bottom:42px}
+  .article-inner{width:96%}
+  article h1{font-size:clamp(21px,5.55vw,28px)}
+  .home-link{font-size:12px}
+  .prose{line-height:1.95}
+  .movie{margin-bottom:20px;aspect-ratio:auto}
+  .movie img{width:12%;bottom:5%;left:3%}
+  .movie img:last-child{right:3%}
+  .movie strong{font-size:clamp(14px,4.5vw,19px)}
+  .movie p{font-size:12px}
+}
+@media(max-width:370px){.home-link{display:none}.section-link{margin-right:18px}}
