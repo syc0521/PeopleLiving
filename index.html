@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mintendo｜にんげんの街</title>
+<meta name="description" content="100年前の「ふつう」を、遊ぼう。2126年の架空のゲーム会社 Mintendo が届ける『にんげんの街』と、いきものたちの物語。">
+<meta property="og:title" content="Mintendo｜にんげんの街">
+<meta property="og:image" content="https://syc0521.github.io/PeopleLiving/assets/town.webp">
+<meta name="theme-color" content="#ed1724">
+<link rel="icon" href="assets/m.svg">
+<link rel="preload" href="assets/fonts/mochiy-pop-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="game" viewBox="0 0 32 32"><path d="M10 7h12c4 0 6 4 7 13 1 8-4 8-9 2h-8C7 28 2 28 3 20 4 11 6 7 10 7Z"/><path d="M8 14h6m-3-3v6m9-2h.4m3-3h.4"/></symbol>
+<symbol id="service" viewBox="0 0 32 32"><path d="M4 10Q16 0 28 10M8 15Q16 8 24 15m-12 5q4-4 8 0"/><circle cx="16" cy="25" r="1.4"/></symbol>
+<symbol id="news" viewBox="0 0 32 32"><path d="M4 7h19v18q0 3 3 3H7q-3 0-3-3zM23 12h5v13q0 3-2 3M9 13h9M9 18h9M9 23h5"/></symbol>
+<symbol id="topic" viewBox="0 0 32 32"><path d="M4 12v9h6l16 6V5l-16 7zM10 12v9m-3 0 2 7h5l-2-6"/></symbol>
+<symbol id="find" viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path d="m20 20 8 8"/></symbol>
+<symbol id="menu" viewBox="0 0 32 32"><path d="M4 7h24M4 16h24M4 25h24"/></symbol>
+<symbol id="arrow" viewBox="0 0 32 32"><path d="m12 7 9 9-9 9"/></symbol>
+<symbol id="close" viewBox="0 0 32 32"><path d="m6 6 20 20M6 26 26 6"/></symbol>
+</svg>
+<header>
+<a class="brand" href="#top" aria-label="Mintendo トップ"><span>Mintendo</span></a>
+<nav aria-label="メインメニュー">
+<button data-open="games"><svg><use href="#game"/></svg>ゲームソフト</button>
+<a href="#services"><svg><use href="#service"/></svg>サービス</a>
+<a href="#topics"><svg><use href="#topic"/></svg>トピックス</a>
+<a href="#updates"><svg><use href="#news"/></svg>更新情報</a>
+</nav>
+<div class="tools">
+<button data-open="search"><svg><use href="#find"/></svg>さがす</button>
+<button data-open="menu"><svg><use href="#menu"/></svg>メニュー</button>
+</div>
+</header>
+<main>
+<section aria-label="注目のゲーム" aria-roledescription="カルーセル">
+<div id="hero" class="hero town">
+<button class="cover" data-open="town" aria-label="にんげんの街の詳細"><img fetchpriority="high" id="keyart" src="assets/town.webp" alt="街を駆ける子どもたちと柴犬"></button>
+<div class="pitch">
+<div class="title-art">
+<svg class="sky" viewBox="0 0 400 86" aria-hidden="true">
+<g stroke="#ffb222" stroke-linecap="round" stroke-width="5" fill="#ffcd32" transform="translate(84 49)"><circle r="22" stroke="none"/><path d="M0-32v-8M-23-23l-6-6M23-23l6-6M-32 0h-8M32 0h8"/></g>
+<g fill="white" stroke="#b2e4ef" stroke-width="3.5"><path d="M39 70a14 14 0 1 1 3-27 22 22 0 0 1 42 3 13 13 0 1 1 5 24Z"/><path d="M300 65a15 15 0 1 1 5-29 24 24 0 0 1 46 6 14 14 0 1 1 3 23Z"/></g>
+<path fill="none" stroke="#6d4629" stroke-linecap="round" stroke-width="4" d="M180 39q10-2 16 8 3-11 14-13m18-14q6 0 10 6 3-7 10-7"/>
+</svg>
+<h1 id="logo" aria-label="にんげんの街"><span><b>に</b><b>ん</b><b>げ</b><b>ん</b></span><span><b>の</b><b>街</b></span></h1>
+<img class="trees" src="assets/trees.svg" alt=""><img class="house" src="assets/house.svg" alt="">
+</div>
+<p id="tag">100年前の「ふつう」を、遊ぼう。</p>
+<button class="cta" data-open="town">くわしく見る<svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+<div class="switcher">
+<button aria-label="前のゲーム" id="prev"><svg><use href="#arrow"/></svg></button>
+<div id="tabs" aria-label="ゲームを選ぶ"></div>
+<button aria-label="次のゲーム" id="next"><svg><use href="#arrow"/></svg></button>
+</div>
+</section>
+
+<section aria-label="おすすめサービス" id="services">
+<button class="banner online" data-open="online">
+<span class="offer"><strong><svg><use href="#service"/></svg>Mintendo Online</strong><small>みんなで遊べる、3つの世界。</small></span>
+<span class="console"><i></i><img src="assets/town.webp" alt=""><i></i></span>
+<em>›</em></button>
+<button class="banner interview" data-open="interview"><span><small>『にんげんの街』編</small><strong>開発者に訊きました</strong></span><img src="assets/talk.svg" alt=""><em>›</em></button>
+<button class="banner field" data-open="field"><span><small>親子でひらく</small><strong>いきもの図鑑</strong></span><img src="assets/pond.webp" alt=""><em>›</em></button>
+</section>
+<section id="topics" class="block">
+<h2>トピックス<small>TOPICS</small></h2>
+<div class="grid" id="stories"></div>
+</section>
+<section id="updates" class="block">
+<h2>更新情報<small>NEWS</small></h2>
+<div id="newsList"></div>
+</section>
+</main>
+<footer>
+<div class="footbar"><a class="brand" href="#top"><span>Mintendo</span></a><a href="#top" class="up">ページ上部へ<svg><use href="#arrow"/></svg></a></div>
+<p>このサイトは、2126年の架空のゲーム会社を描いたコンセプト作品です。実在の企業・商品とは関係ありません。</p>
+</footer>
+<dialog id="sheet" aria-labelledby="panelTitle">
+<button aria-label="閉じる" id="dismiss"><svg><use href="#close"/></svg></button>
+<div id="body"></div>
+</dialog>
+</body></html>
