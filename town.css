@@ -25,16 +25,9 @@ article h1{
 .prose h2{display:block;margin:1.7em 0 .85em;font-size:clamp(20px,2vw,27px);line-height:1.6;text-wrap:balance}
 .prose h2::after{width:3em}
 .movie{
-  margin:clamp(36px,4vw,64px) auto 40px;position:relative;
-  min-height:200px;aspect-ratio:3.45;display:grid;place-items:center;text-align:center;
-  background:radial-gradient(#d7ad583a 1px,transparent 1.25px) 0 0/7px 7px,#fff8df;
-  border-radius:12px;color:#6b4129
+  display:block;width:100%;height:auto;
+  margin:clamp(36px,4vw,64px) auto 40px;border-radius:12px;background:#000
 }
-.movie svg{height:44px;width:52px;margin:0 auto 12px;color:#dc332b}
-.movie strong{font:400 clamp(17px,2.2vw,28px)/1.6 Pop,sans-serif}
-.movie p{font-size:14px;margin-top:8px}
-.movie img{position:absolute;width:14%;bottom:12%;left:6%}
-.movie img:last-child{left:auto;right:6%}
 .return-link{display:block;width:fit-content;margin:auto;color:#cd1420;padding:10px 20px}
 .return-link:hover{text-decoration:underline}
 @media(max-width:650px){
@@ -43,10 +36,6 @@ article h1{
   article h1{font-size:clamp(21px,5.55vw,28px)}
   .home-link{font-size:12px}
   .prose{line-height:1.95}
-  .movie{margin-bottom:20px;aspect-ratio:auto}
-  .movie img{width:12%;bottom:5%;left:3%}
-  .movie img:last-child{right:3%}
-  .movie strong{font-size:clamp(14px,4.5vw,19px)}
-  .movie p{font-size:12px}
+  .movie{margin-bottom:20px}
 }
 @media(max-width:370px){.home-link{display:none}.section-link{margin-right:18px}}
