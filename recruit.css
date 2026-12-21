@@ -1,0 +1,5 @@
+.recruit-role{font-size:16px;font-weight:500;line-height:1.6}
+.recruit-role strong{display:block;margin-top:9px;font-size:clamp(18px,2vw,24px)}
+article h1{margin:5px 0 13px}
+@media(max-width:350px){article h1{font-size:6vw}}
+article > .prose{margin-top:25px}

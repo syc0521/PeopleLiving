@@ -15,14 +15,20 @@ const topics = [
 ];
 const extra = {online:'Mintendo Online',interview:'開発者に訊きました',field:'いきもの図鑑'};
 const news = [
- ['2076.12.17','ゲームソフト','『にんげんの街』のメインビジュアルを公開しました。','town'],
- ['2076.12.12','読みもの','「開発者に訊きました」第1回は『にんげんの街』を特集予定です。','interview'],
- ['2076.12.10','お知らせ','『みどりの惑星』の住宅設計プロジェクトを発表しました。','forest'],
- ['2076.11.28','サービス','『いきもの物語』の「いきもの図鑑」を準備中です。','field']
+  {id:'president',date:'2070.12.18',type:'企業情報',
+   title:'「民天堂のこれから。経営方針・社長メッセージ」を更新しました。'},
+  {id:'link-notice',date:'2070.12.15',type:'お知らせ',
+   title:'Mintendo Linkにおける一部の共生生物の参加状態の誤認識について（お詫び）'},
+  {id:'family-plan',date:'2070.12.10',type:'お知らせ',
+   title:'Mintendo Online ファミリープランにおける休眠中のアカウントの取り扱いについて'},
+  {id:'town-faq',date:'2070.12.04',type:'お知らせ',
+   title:'『にんげんの街』における一部の表現について、よくあるご質問を掲載しました。'},
+  {id:'recruit',date:'2070.11.27',type:'採用情報',
+   title:'2072年度新卒採用情報を公開しました。「種間インタラクションデザイン」の仕事をご紹介します。'}
 ];
 const image = (g,cls='')=>'<img class="'+cls+'" src="assets/'+g.id+'.webp" alt="'+g.alt+'">';
 $('#tabs').innerHTML=games.map(g=>'<button aria-label="'+g.title+'">'+image(g)+'<span>'+g.title+'</span></button>').join('');
-const articles = new Map(topics.map(t=>[t.id,t.id+'.html']));
+const articles = new Map([...topics,...news].map(({id})=>[id,id+'.html']));
 function entry(id, cls, content) {
   if (articles.has(id)) {
     return `<a class="${cls}" href="${articles.get(id)}" target="_blank" rel="noopener" title="新しいタブで記事を開く">${content}</a>`;
@@ -32,8 +38,8 @@ function entry(id, cls, content) {
 $('#stories').innerHTML=topics.map((t,i)=>entry(t.id,'story',
   '<span class="thumb">'+image(t)+(i?'':'<span class="new">NEW</span>')+'</span><strong>'+t.title+'</strong><span class="date"><time>'+t.date+'</time><i>›</i></span>'
 )).join('');
-$('#newsList').innerHTML=news.map(([date,type,text,id])=>entry(id,'row',
-  '<time>'+date+'</time><small>'+type+'</small><span>'+text+'</span>'+arrow
+$('#newsList').innerHTML=news.map(({date,type,title,id})=>entry(id,'row',
+  '<time datetime="'+date.replaceAll('.','-')+'">'+date+'</time><small>'+type+'</small><span>'+title+'</span>'+arrow
 )).join('');
 let current=0;
 function select(n){
@@ -89,7 +95,7 @@ function openPage(id){
       const foundTopics=topics.filter(t=>matches(t.title+t.alt)&&!foundGames.some(g=>g.id===t.id));
       const results=[...foundGames,...foundTopics].map(item=>link(item.id,item.title,image(item))).join('')+
         Object.entries(extra).filter(([k,t])=>t.toLowerCase().includes(q)).map(([k,t])=>link(k,t)).join('')+
-        (q?news.filter(n=>n.slice(0,3).join('').includes(q)).map(n=>link(n[3],n[2])).join(''):'');
+        (q?news.filter(n=>matches(n.date+n.type+n.title)).map(n=>link(n.id,n.title)).join(''):'');
       $('#results').innerHTML=results||'<p>一致する記事がありません。別の言葉でお試しください。</p>';
     };
     input.oninput();input.focus();
