@@ -7,7 +7,7 @@ const games = [
 ];
 const topics = [
   {id:'town',date:'2076.12.17',alt:games[0].alt,
-   title:'新作ゲーム『にんげんの街』が2070年に発売。50年前の街を舞台に、人間だけのまちづくりを楽しもう！'},
+   title:'新作ゲーム『にんげんの街』が2076年に発売。50年前の街を舞台に、人間だけのまちづくりを楽しもう！'},
   {id:'sumika',date:'2076.12.10',alt:'Mintendo HOME みんなのすみかで家探し',
    title:'間取りも、日当たりも、先住生物との相性も。『みんなのすみか』を活用した住まい探しの新サービスを発表。民天堂が不動産事業に初参入。'},
   {id:'myco',date:'2076.11.28',alt:'MYCO WORLD 無料アップデート配信開始',
@@ -18,15 +18,15 @@ const banners = [...document.querySelectorAll('#services .banner')].map(button=>
   return {id:button.dataset.open,title:img.alt,src:img.getAttribute('src'),description:button.dataset.description||''};
 });
 const news = [
-  {id:'president',date:'2070.12.18',type:'企業情報',
+  {id:'president',date:'2076.12.18',type:'企業情報',
    title:'「民天堂のこれから。経営方針・社長メッセージ」を更新しました。'},
-  {id:'link-notice',date:'2070.12.15',type:'お知らせ',
+  {id:'link-notice',date:'2076.12.15',type:'お知らせ',
    title:'Mintendo Linkにおける一部の共生生物の参加状態の誤認識について（お詫び）'},
-  {id:'family-plan',date:'2070.12.10',type:'お知らせ',
+  {id:'family-plan',date:'2076.12.10',type:'お知らせ',
    title:'Mintendo Online ファミリープランにおける休眠中のアカウントの取り扱いについて'},
-  {id:'town-faq',date:'2070.12.04',type:'お知らせ',
+  {id:'town-faq',date:'2076.12.04',type:'お知らせ',
    title:'『にんげんの街』における一部の表現について、よくあるご質問を掲載しました。'},
-  {id:'recruit',date:'2070.11.27',type:'採用情報',
+  {id:'recruit',date:'2076.11.27',type:'採用情報',
    title:'2072年度新卒採用情報を公開しました。「種間インタラクションデザイン」の仕事をご紹介します。'}
 ];
 const artPath = g=>'assets/'+(g.art||g.id)+'.webp';
