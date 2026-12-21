@@ -2,8 +2,8 @@ const $ = sel => document.querySelector(sel);
 const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
 const games = [
   {id:'town', title:'にんげんの街', lines:['にんげん','の街'], tag:'50年前の「ふつう」を、遊ぼう。', alt:'街を駆ける子どもたちと柴犬'},
-  {id:'forest',title:'みどりの惑星',lines:['みどりの','惑星'],tag:'小さな森から、未来を育てよう。',alt:'森の川に集まる子鹿とウサギ、空を飛ぶカワセミ'},
-  {id:'pond',title:'いきもの物語',lines:['いきもの','物語'],tag:'カエルの目で、夏を見てみよう。',alt:'夕暮れの池でホタルに出会うアマガエル'}
+  {id:'sumika',art:'sumika-hero',title:'みんなのすみか',lines:['みんなの','すみか'],tag:'シミュレーションで、ぴったりの家探し。',alt:'日差しの入るリビングで微生物たちと過ごす女の子'},
+  {id:'myco',art:'myco-hero',title:'MYCO WORLD',lines:['MYCO','WORLD'],tag:'無料アップデート、配信開始！',alt:'光る結晶の洞窟を駆けるカンジダ・アルビカンスと仲間たち'}
 ];
 const topics = [
   {id:'town',date:'2076.12.17',alt:games[0].alt,
@@ -13,7 +13,10 @@ const topics = [
   {id:'myco',date:'2076.11.28',alt:'MYCO WORLD 無料アップデート配信開始',
    title:'酵母菌「カンジダ・アルビカンス」がついにプレイアブルキャラクターに。『MYCO WORLD』の無料アップデートを配信開始。'}
 ];
-const extra = {online:'Mintendo Online',interview:'開発者に訊きました',field:'いきもの図鑑'};
+const banners = [...document.querySelectorAll('#services .banner')].map(button=>{
+  const img=button.querySelector('img');
+  return {id:button.dataset.open,title:img.alt,src:img.getAttribute('src'),description:button.dataset.description||''};
+});
 const news = [
   {id:'president',date:'2070.12.18',type:'企業情報',
    title:'「民天堂のこれから。経営方針・社長メッセージ」を更新しました。'},
@@ -26,7 +29,8 @@ const news = [
   {id:'recruit',date:'2070.11.27',type:'採用情報',
    title:'2072年度新卒採用情報を公開しました。「種間インタラクションデザイン」の仕事をご紹介します。'}
 ];
-const image = (g,cls='')=>'<img class="'+cls+'" src="assets/'+g.id+'.webp" alt="'+g.alt+'">';
+const artPath = g=>'assets/'+(g.art||g.id)+'.webp';
+const image = g=>'<img src="'+artPath(g)+'" alt="'+g.alt+'">';
 $('#tabs').innerHTML=games.map(g=>'<button aria-label="'+g.title+'">'+image(g)+'<span>'+g.title+'</span></button>').join('');
 const articles = new Map([...topics,...news].map(({id})=>[id,id+'.html']));
 function entry(id, cls, content) {
@@ -46,11 +50,14 @@ function select(n){
   current=(n+games.length)%games.length;
   const g=games[current];
   $('#hero').className='hero '+g.id;
-  $('#keyart').src='assets/'+g.id+'.webp';
+  $('#keyart').src=artPath(g);
   $('#keyart').alt=g.alt;
   $('.cover').setAttribute('aria-label',g.title+'の詳細');
-  $('.cover').dataset.open=$('.pitch .cta').dataset.open=g.id;
-  $('#logo').innerHTML=g.lines.map(line=>'<span>'+[...line].map(c=>'<b>'+c+'</b>').join('')+'</span>').join('');
+  $('.cover').href=$('.pitch .cta').href=articles.get(g.id);
+  $('#logo').innerHTML=g.lines.map(line=>{
+    const text=g.id==='myco'?line:[...line].map(c=>'<b>'+c+'</b>').join('');
+    return '<span>'+text+'</span>';
+  }).join('');
   $('#logo').setAttribute('aria-label',g.title);
   const [first, second] = g.tag.split('、');
   $('#tag').innerHTML = '<span>'+first+'、</span><span>'+second+'</span>';
@@ -68,7 +75,7 @@ const link=(id,title,art='')=>entry(id,'',art+title+arrow);
 const list=(s)=>'<div class="links">'+s+'</div>';
 const heading=t=>'<h2 id="panelTitle">'+t+'</h2>';
 const gameList=games.map(g=>link(g.id,g.title,image(g))).join('');
-const services=Object.entries(extra).map(([id,name])=>link(id,name)).join('');
+const services=banners.map(({id,title})=>link(id,title)).join('');
 const textPages={
   games:heading('ゲームソフト')+list(gameList),
   menu:heading('メニュー')+list(link('games','ゲームソフト')+['サービス','トピックス','更新情報'].map((x,i)=>'<a href="#'+['services','topics','updates'][i]+'">'+x+arrow+'</a>').join('')+link('search','サイト内検索')+services),
@@ -77,12 +84,13 @@ const textPages={
 $('#dismiss').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog || e.target.closest('a'))dialog.close()};
 function openPage(id){
-  if(articles.has(id)){location.assign(articles.get(id));return}
-  const g=games.find(x=>x.id===id);
-  const pic=id==='interview'?games[0]:id==='field'?games[2]:g;
-  const content=textPages[id] || heading(g?.title || extra[id])+
-    (g?'<h3>'+g.tag+'</h3>':'')+'<p>現在、特設ページを準備中です。</p>';
-  body.innerHTML=(pic?image(pic,'panel-art'):'')+'<div class="copy">'+content+'</div>';
+  const banner=banners.find(item=>item.id===id);
+  let content=textPages[id];
+  if(banner){
+    content=heading(banner.title)+'<div class="banner banner-'+banner.id+'"><img src="'+banner.src+'" alt=""></div>'+
+      (banner.description?'<p>'+banner.description+'</p>':'');
+  }
+  body.innerHTML='<div class="copy">'+content+'</div>';
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
   $('#dismiss').focus({preventScroll:true});
@@ -94,7 +102,7 @@ function openPage(id){
       const foundGames=games.filter(g=>matches(g.title+g.tag));
       const foundTopics=topics.filter(t=>matches(t.title+t.alt)&&!foundGames.some(g=>g.id===t.id));
       const results=[...foundGames,...foundTopics].map(item=>link(item.id,item.title,image(item))).join('')+
-        Object.entries(extra).filter(([k,t])=>t.toLowerCase().includes(q)).map(([k,t])=>link(k,t)).join('')+
+        banners.filter(b=>matches(b.title+b.description)).map(b=>link(b.id,b.title)).join('')+
         (q?news.filter(n=>matches(n.date+n.type+n.title)).map(n=>link(n.id,n.title)).join(''):'');
       $('#results').innerHTML=results||'<p>一致する記事がありません。別の言葉でお試しください。</p>';
     };

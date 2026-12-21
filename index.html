@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#ed1724">
 <link rel="icon" href="assets/m.svg">
 <link rel="preload" href="assets/fonts/mochiy-pop-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="app.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="app.js?v=9" defer></script>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -40,7 +40,7 @@
 <main>
 <section aria-label="注目のゲーム" aria-roledescription="カルーセル">
 <div id="hero" class="hero town">
-<button class="cover" data-open="town" aria-label="にんげんの街の詳細"><img fetchpriority="high" id="keyart" src="assets/town.webp" alt="街を駆ける子どもたちと柴犬"></button>
+<a class="cover" href="town.html" aria-label="にんげんの街の詳細"><img fetchpriority="high" id="keyart" src="assets/town.webp" alt="街を駆ける子どもたちと柴犬"></a>
 <div class="pitch">
 <div class="title-art">
 <svg class="sky" viewBox="0 0 400 86" aria-hidden="true">
@@ -52,7 +52,7 @@
 <img class="trees" src="assets/trees.svg" alt=""><img class="house" src="assets/house.svg" alt="">
 </div>
 <p id="tag"><span>50年前の「ふつう」を、</span><span>遊ぼう。</span></p>
-<button class="cta" data-open="town">くわしく見る<svg><use href="#arrow"/></svg></button>
+<a class="cta" href="town.html">くわしく見る<svg><use href="#arrow"/></svg></a>
 </div>
 </div>
 <div class="switcher">
@@ -63,12 +63,15 @@
 </section>
 
 <section aria-label="おすすめサービス" id="services">
-<button class="banner online" data-open="online">
-<span class="offer"><strong><svg><use href="#service"/></svg>Mintendo Online</strong><small>みんなで遊べる、3つの世界。</small></span>
-<span class="console"><i></i><img src="assets/town.webp" alt=""><i></i></span>
-<em>›</em></button>
-<button class="banner interview" data-open="interview"><span><small>『にんげんの街』編</small><strong>開発者に訊きました</strong></span><img src="assets/talk.svg" alt=""><em>›</em></button>
-<button class="banner field" data-open="field"><span><small>親子でひらく</small><strong>いきもの図鑑</strong></span><img src="assets/pond.webp" alt=""><em>›</em></button>
+<button class="banner banner-link" data-open="link" aria-haspopup="dialog" data-description="いつもの仲間と新しい遊びを。">
+  <img src="assets/banner-link.png" width="1772" height="370" alt="Mintendo Link">
+</button>
+<button class="banner banner-jelda" data-open="jelda" aria-haspopup="dialog">
+  <img src="assets/banner-jelda.png" width="866" height="357" alt="THE LEGEND OF JELDA 90周年">
+</button>
+<button class="banner banner-online" data-open="online" aria-haspopup="dialog" data-description="共生家族まるごと遊び放題。種を問わず、最大100アカウントまで登録可能">
+  <img src="assets/banner-online.png" width="889" height="370" alt="Mintendo Online ファミリープラン">
+</button>
 </section>
 <section id="topics" class="block">
 <h2>トピックス<small>TOPICS</small></h2>
