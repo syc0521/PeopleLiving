@@ -1,12 +1,17 @@
 const $ = sel => document.querySelector(sel);
 const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
 const games = [
-  {id:'town', title:'にんげんの街', lines:['にんげん','の街'], tag:'50年前の「ふつう」を、遊ぼう。', alt:'街を駆ける子どもたちと柴犬',
-   topic:'『にんげんの街』の世界をのぞいてみよう。50年前の街づくり。',date:'2076.12.17'},
-  {id:'forest',title:'みどりの惑星',lines:['みどりの','惑星'],tag:'小さな森から、未来を育てよう。',alt:'森の川に集まる子鹿とウサギ、空を飛ぶカワセミ',
-   topic:'生態系シミュレーション『みどりの惑星』。ゲームで育てた森が、未来の住まいに。',date:'2076.12.10'},
-  {id:'pond',title:'いきもの物語',lines:['いきもの','物語'],tag:'カエルの目で、夏を見てみよう。',alt:'夕暮れの池でホタルに出会うアマガエル',
-   topic:'一匹のカエルになって池を旅する『いきもの物語』。親子で読める図鑑も登場。',date:'2076.11.28'}
+  {id:'town', title:'にんげんの街', lines:['にんげん','の街'], tag:'50年前の「ふつう」を、遊ぼう。', alt:'街を駆ける子どもたちと柴犬'},
+  {id:'forest',title:'みどりの惑星',lines:['みどりの','惑星'],tag:'小さな森から、未来を育てよう。',alt:'森の川に集まる子鹿とウサギ、空を飛ぶカワセミ'},
+  {id:'pond',title:'いきもの物語',lines:['いきもの','物語'],tag:'カエルの目で、夏を見てみよう。',alt:'夕暮れの池でホタルに出会うアマガエル'}
+];
+const topics = [
+  {id:'town',date:'2076.12.17',alt:games[0].alt,
+   title:'新作ゲーム『にんげんの街』が2070年に発売。50年前の街を舞台に、人間だけのまちづくりを楽しもう！'},
+  {id:'sumika',date:'2076.12.10',alt:'Mintendo HOME みんなのすみかで家探し',
+   title:'間取りも、日当たりも、先住生物との相性も。『みんなのすみか』を活用した住まい探しの新サービスを発表。民天堂が不動産事業に初参入。'},
+  {id:'myco',date:'2076.11.28',alt:'MYCO WORLD 無料アップデート配信開始',
+   title:'酵母菌「カンジダ・アルビカンス」がついにプレイアブルキャラクターに。『MYCO WORLD』の無料アップデートを配信開始。'}
 ];
 const extra = {online:'Mintendo Online',interview:'開発者に訊きました',field:'いきもの図鑑'};
 const news = [
@@ -17,15 +22,15 @@ const news = [
 ];
 const image = (g,cls='')=>'<img class="'+cls+'" src="assets/'+g.id+'.webp" alt="'+g.alt+'">';
 $('#tabs').innerHTML=games.map(g=>'<button aria-label="'+g.title+'">'+image(g)+'<span>'+g.title+'</span></button>').join('');
-const townArticle = 'town.html';
+const articles = new Map(topics.map(t=>[t.id,t.id+'.html']));
 function entry(id, cls, content) {
-  if (id === 'town') {
-    return `<a class="${cls}" href="${townArticle}" target="_blank" rel="noopener" title="新しいタブで記事を開く">${content}</a>`;
+  if (articles.has(id)) {
+    return `<a class="${cls}" href="${articles.get(id)}" target="_blank" rel="noopener" title="新しいタブで記事を開く">${content}</a>`;
   }
   return `<button class="${cls}" data-open="${id}">${content}</button>`;
 }
-$('#stories').innerHTML=games.map((g,i)=>entry(g.id,'story',
-  '<span class="thumb">'+image(g)+(i?'':'<span class="new">NEW</span>')+'</span><strong>'+g.topic+'</strong><span class="date"><time>'+g.date+'</time><i>›</i></span>'
+$('#stories').innerHTML=topics.map((t,i)=>entry(t.id,'story',
+  '<span class="thumb">'+image(t)+(i?'':'<span class="new">NEW</span>')+'</span><strong>'+t.title+'</strong><span class="date"><time>'+t.date+'</time><i>›</i></span>'
 )).join('');
 $('#newsList').innerHTML=news.map(([date,type,text,id])=>entry(id,'row',
   '<time>'+date+'</time><small>'+type+'</small><span>'+text+'</span>'+arrow
@@ -66,7 +71,7 @@ const textPages={
 $('#dismiss').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog || e.target.closest('a'))dialog.close()};
 function openPage(id){
-  if(id==='town'){location.assign(townArticle);return}
+  if(articles.has(id)){location.assign(articles.get(id));return}
   const g=games.find(x=>x.id===id);
   const pic=id==='interview'?games[0]:id==='field'?games[2]:g;
   const content=textPages[id] || heading(g?.title || extra[id])+
@@ -79,7 +84,10 @@ function openPage(id){
     const input=$('#query');
     input.oninput=()=>{
       const q=input.value.trim().normalize('NFKC').toLowerCase();
-      const results=games.filter(g=>[g.title,g.topic,g.tag].join('').includes(q)).map(g=>link(g.id,g.title,image(g))).join('')+
+      const matches=text=>text.normalize('NFKC').toLowerCase().includes(q);
+      const foundGames=games.filter(g=>matches(g.title+g.tag));
+      const foundTopics=topics.filter(t=>matches(t.title+t.alt)&&!foundGames.some(g=>g.id===t.id));
+      const results=[...foundGames,...foundTopics].map(item=>link(item.id,item.title,image(item))).join('')+
         Object.entries(extra).filter(([k,t])=>t.toLowerCase().includes(q)).map(([k,t])=>link(k,t)).join('')+
         (q?news.filter(n=>n.slice(0,3).join('').includes(q)).map(n=>link(n[3],n[2])).join(''):'');
       $('#results').innerHTML=results||'<p>一致する記事がありません。別の言葉でお試しください。</p>';
