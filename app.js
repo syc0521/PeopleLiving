@@ -1,12 +1,12 @@
 const $ = sel => document.querySelector(sel);
 const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
 const games = [
-  {id:'town', title:'にんげんの街', lines:['にんげん','の街'], tag:'50年前の「ふつう」を、遊ぼう。', alt:'街を駆ける子どもたちと柴犬'},
+  {id:'town', src:'assets/town-home.png', title:'にんげんの街', lines:['にんげん','の街'], tag:'50年前の「ふつう」を、遊ぼう。', alt:'駅前の交差点と電車が走る街並みを背景にした『にんげんの街』のタイトル画面'},
   {id:'sumika',art:'sumika-hero',title:'みんなのすみか',lines:['みんなの','すみか'],tag:'シミュレーションで、ぴったりの家探し。',alt:'日差しの入るリビングで微生物たちと過ごす女の子'},
   {id:'myco',art:'myco-hero',title:'MYCO WORLD',lines:['MYCO','WORLD'],tag:'無料アップデート、配信開始！',alt:'光る結晶の洞窟を駆けるカンジダ・アルビカンスと仲間たち'}
 ];
 const topics = [
-  {id:'town',date:'2076.12.17',alt:games[0].alt,
+  {id:'town',src:games[0].src,date:'2076.12.17',alt:games[0].alt,
    title:'新作ゲーム『にんげんの街』が2076年に発売。50年前の街を舞台に、人間だけのまちづくりを楽しもう！'},
   {id:'sumika',date:'2076.12.10',alt:'Mintendo HOME みんなのすみかで家探し',
    title:'間取りも、日当たりも、先住生物との相性も。『みんなのすみか』を活用した住まい探しの新サービスを発表。民天堂が不動産事業に初参入。'},
@@ -27,9 +27,9 @@ const news = [
   {id:'town-faq',date:'2076.12.04',type:'お知らせ',
    title:'『にんげんの街』における一部の表現について、よくあるご質問を掲載しました。'},
   {id:'recruit',date:'2076.11.27',type:'採用情報',
-   title:'2072年度新卒採用情報を公開しました。「種間インタラクションデザイン」の仕事をご紹介します。'}
+   title:'2076年度新卒採用情報を公開しました。「種間インタラクションデザイン」の仕事をご紹介します。'}
 ];
-const artPath = g=>'assets/'+(g.art||g.id)+'.webp';
+const artPath = g=>g.src||'assets/'+(g.art||g.id)+'.webp';
 const image = g=>'<img src="'+artPath(g)+'" alt="'+g.alt+'">';
 $('#tabs').innerHTML=games.map(g=>'<button aria-label="'+g.title+'">'+image(g)+'<span>'+g.title+'</span></button>').join('');
 const articles = new Map([...topics,...news].map(({id})=>[id,id+'.html']));
